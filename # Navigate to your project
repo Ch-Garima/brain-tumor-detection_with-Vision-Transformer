@@ -1,0 +1,50 @@
+# Navigate to your project
+cd ~/Desktop  # or wherever you want
+mkdir brain-tumor-detection
+cd brain-tumor-detection
+
+# Create virtual environment
+python3 -m venv venv
+
+# Activate it
+source venv/bin/activate
+
+# Now pip should work
+pip --version
+
+# Install PyTorch
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+# 6. Install other dependencies
+pip install numpy pandas matplotlib seaborn scikit-learn opencv-python pillow albumentations kaggle tqdm jupyter
+
+# 7. Verify installation
+python -c "import torch; print(f'PyTorch version: {torch.__version__}')"
+
+
+
+Quick Test to Verify Everything Works
+Create a test file:
+
+# Create test file
+cat > test_pytorch.py << 'EOF'
+import torch
+import torchvision
+import numpy as np
+
+print("✓ PyTorch version:", torch.__version__)
+print("✓ Torchvision version:", torchvision.__version__)
+print("✓ NumPy version:", np.__version__)
+
+# Test tensor creation
+x = torch.rand(3, 224, 224)
+print(f"✓ Created tensor of shape: {x.shape}")
+
+print("\n🎉 All installations successful!")
+EOF
+
+# Run test
+python test_pytorch.py
+
+
+
